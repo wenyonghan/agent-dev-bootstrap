@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*secret*
+*token*
+credentials.json
+mcp_config.json
+hooks.json
+
+# Private session records and personal profiles
+会话记录/
+个人档案*
+*.local.*
+
+# Backups and OS/editor clutter
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+node_modules/

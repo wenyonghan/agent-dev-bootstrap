@@ -1,0 +1,84 @@
+{
+  "description": "常用开发工具声明式清单（跨平台，仅在用户确认后按需安装缺失项）",
+  "tools": [
+    {
+      "name": "git",
+      "check": "git",
+      "winget": "Git.Git",
+      "brew": "git",
+      "apt": "git",
+      "purpose": "版本控制"
+    },
+    {
+      "name": "gh",
+      "check": "gh",
+      "winget": "GitHub.cli",
+      "brew": "gh",
+      "apt": "gh",
+      "purpose": "GitHub CLI"
+    },
+    {
+      "name": "node",
+      "check": "node",
+      "winget": "OpenJS.NodeJS.LTS",
+      "brew": "node",
+      "apt": "nodejs",
+      "purpose": "Node.js 运行时"
+    },
+    {
+      "name": "pnpm",
+      "check": "pnpm",
+      "winget": "pnpm.pnpm",
+      "brew": "pnpm",
+      "npm": "pnpm",
+      "purpose": "Node 包管理器"
+    },
+    {
+      "name": "python",
+      "check": "python",
+      "winget": "Python.Python.3.12",
+      "brew": "python",
+      "apt": "python3",
+      "purpose": "Python 运行时"
+    },
+    {
+      "name": "uv",
+      "check": "uv",
+      "winget": "astral-sh.uv",
+      "brew": "uv",
+      "purpose": "Python 快速包与环境管理器"
+    },
+    {
+      "name": "docker",
+      "check": "docker",
+      "winget": "Docker.DockerDesktop",
+      "brew_cask": "docker",
+      "purpose": "容器运行时（可选）",
+      "optional": true
+    },
+    {
+      "name": "ffmpeg",
+      "check": "ffmpeg",
+      "winget": "Gyan.FFmpeg",
+      "brew": "ffmpeg",
+      "apt": "ffmpeg",
+      "purpose": "音视频处理（可选）",
+      "optional": true
+    },
+    {
+      "name": "code",
+      "check": "code",
+      "winget": "Microsoft.VisualStudioCode",
+      "brew_cask": "visual-studio-code",
+      "purpose": "VS Code 编辑器（可选）",
+      "optional": true
+    },
+    {
+      "name": "agy",
+      "check": "agy",
+      "manual": "随 Antigravity App 或 CLI 官方安装器获取",
+      "purpose": "Antigravity CLI（可选）",
+      "optional": true
+    }
+  ]
+}
