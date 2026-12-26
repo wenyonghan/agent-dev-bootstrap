@@ -28,7 +28,11 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "${#TARGETS[@]}" -eq 0 ]]; then
-  TARGETS=("${HOME}/.gemini/AGENTS.md")
+  TARGETS=(
+    "${HOME}/.gemini/AGENTS.md"
+    "${HOME}/.codex/AGENTS.md"
+    "${HOME}/.dsh/AGENTS.md"
+  )
 fi
 
 if [[ "$CONFLICT_MODE" != "skip" && "$CONFLICT_MODE" != "backup-overwrite" && "$CONFLICT_MODE" != "append" ]]; then

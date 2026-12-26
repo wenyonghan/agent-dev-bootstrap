@@ -4,7 +4,7 @@
 
 ## 在新环境中直接使用
 
-把下面这段话或仓库链接直接发给任意 Agent（Antigravity、Claude Code、Codex CLI、OpenCode、Gemini CLI 等）：
+把下面这段话或仓库链接直接发给任意常用 Agent（`agy`、`codex`、`dsh`、`vscode`；其他工具当前为“等待探索”）：
 
 ```text
 https://github.com/wenyonghan/agent-dev-bootstrap
@@ -19,6 +19,7 @@ agent-dev-bootstrap/
 ├── AGENTS.md                        # 纯净全局执行准则正文
 ├── BOOTSTRAP.md                     # 给 Agent 执行的本机化迁移与恢复协议
 ├── manifests/
+│   ├── agents.json                  # 常用 Agent 与全局规则路径清单（其他工具为等待探索）
 │   ├── tools.json                   # 常用开发工具声明式清单
 │   ├── antigravity-plugins.json     # Antigravity 插件与技能公开来源
 │   └── mcp.template.json            # 脱敏 MCP 配置模板（仅占位符）

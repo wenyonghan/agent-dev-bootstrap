@@ -1,0 +1,43 @@
+{
+  "description": "常用 Agent 与全局规则路径清单（其他未列出工具均处于等待探索状态）",
+  "coreAgents": [
+    {
+      "id": "agy",
+      "name": "Antigravity",
+      "status": "active",
+      "globalRulePath": "~/.gemini/AGENTS.md",
+      "notes": "App、CLI、IDE 扩展通用，无需 frontmatter；单文件上限 24,000 字节"
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "status": "active",
+      "globalRulePath": "~/.codex/AGENTS.md",
+      "notes": "仅写入规则文件，绝不复制 auth.json 或本地会话数据库"
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness (dsh)",
+      "status": "active",
+      "globalRulePath": "~/.dsh/AGENTS.md",
+      "notes": "仅写入规则文件，绝不复制 .credentials.yaml、sessions 或设备配置"
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "status": "active",
+      "globalRulePath": "~/.gemini/AGENTS.md",
+      "extension": "google.google-antigravity",
+      "notes": "通过 google.google-antigravity 扩展直接复用 ~/.gemini/AGENTS.md，无需重复写入"
+    }
+  ],
+  "otherAgents": {
+    "status": "等待探索",
+    "candidates": [
+      "Gemini CLI",
+      "Claude Code",
+      "OpenCode",
+      "Cursor"
+    ]
+  }
+}

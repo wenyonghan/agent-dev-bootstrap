@@ -16,16 +16,15 @@
 
 1. 克隆或读取仓库（若尚未克隆，先确认本机是否有 `git`；若无本机写入权限，则改为输出定制正文与手动命令）。
 2. 识别操作系统（Windows / macOS / Linux）、可用 Shell（PowerShell / Bash / Zsh）与用户主目录。
-3. 探测已安装或当前正在使用的 Agent 及其全局规则路径：
+3. 对照 `manifests/agents.json` 探测常用 Agent 及其全局规则路径（绝不读取或复制 `auth.json`、`.credentials.yaml`、`sessions/`、`hooks.json` 或 `mcp_config.json` 中的凭据内容）：
 
-| Agent | 全局规则路径 | 说明 |
-| --- | --- | --- |
-| Antigravity | `~/.gemini/AGENTS.md` | App、CLI、IDE 扩展通用，无需 frontmatter |
-| Gemini CLI | `~/.gemini/GEMINI.md` | 同时使用 Antigravity 时只写 `GEMINI.md`，避免 Antigravity 重复加载 |
-| Claude Code | `~/.claude/CLAUDE.md` | 对所有项目全局生效 |
-| OpenAI Codex CLI | `~/.codex/AGENTS.md` | 对所有项目全局生效 |
-| OpenCode | `~/.config/opencode/AGENTS.md` | 对所有项目全局生效 |
-| Cursor | 客户端 UI 中 Settings → Rules for AI | 无法直接写入 UI 时输出正文供粘贴 |
+| Agent | 状态 | 全局规则路径 | 说明 |
+| --- | --- | --- | --- |
+| `agy`（Antigravity） | 常用 | `~/.gemini/AGENTS.md` | App、CLI、IDE 扩展通用，无需 frontmatter；上限 24,000 字节 |
+| `codex`（OpenAI Codex） | 常用 | `~/.codex/AGENTS.md` | 仅同步规则文件 |
+| `dsh`（DeepSeek Harness） | 常用 | `~/.dsh/AGENTS.md` | 仅同步规则文件 |
+| `vscode`（VS Code） | 常用 | 复用 `~/.gemini/AGENTS.md` | 安装 `google.google-antigravity` 扩展后直接共用，无需重复写入 |
+| 其他工具（如 Gemini CLI、Claude Code、OpenCode、Cursor 等） | 等待探索 | 视工具而定 | 暂不作为默认目标，需用户明确要求后现场核实官方文档再处理 |
 
 4. 检查候选全局规则文件是否已存在；若存在，简短读取其标题与关键条款以便提示差异。
 5. 对照 `manifests/tools.json` 检查哪些 CLI 工具已安装、哪些缺失。
@@ -37,7 +36,7 @@
 
 先用 2 至 5 行简明汇报探测结果，再**必须调用提问框工具**（如 `ask_question`）弹出选项一次性确认（若当前 Agent 无提问框工具，退化为编号列表）：
 
-1. **目标 Agent**：推荐自动识别到的当前 Agent，支持多选。若同时选中 Antigravity 与 Gemini CLI，提醒只写入 `~/.gemini/GEMINI.md`。
+1. **目标 Agent**：默认推荐常用 Agent（`agy`、`codex`、`dsh`、`vscode`，其中 `vscode` 与 `agy` 共用 `~/.gemini/AGENTS.md`），支持多选。其余工具标记为“等待探索”，仅在用户显式指定时再现场确认路径。
 2. **恢复模块**（多选）：
    - 全局执行准则 `AGENTS.md`
    - 会话台账脚本（`log-turn.ps1` 或 `log-turn.sh`）

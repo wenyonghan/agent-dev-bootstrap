@@ -3,7 +3,11 @@ param(
     [switch]$DeployRules,
     [switch]$DeployLedger,
     [switch]$InstallTools,
-    [string[]]$TargetPaths = @("$HOME\.gemini\AGENTS.md"),
+    [string[]]$TargetPaths = @(
+        "$HOME\.gemini\AGENTS.md",
+        "$HOME\.codex\AGENTS.md",
+        "$HOME\.dsh\AGENTS.md"
+    ),
     [string]$LedgerDir = "$HOME\Projects\Agent会话台账",
     [ValidateSet('skip', 'backup-overwrite', 'append')]
     [string]$ConflictMode = 'skip',
