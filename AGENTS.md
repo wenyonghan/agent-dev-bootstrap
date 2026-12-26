@@ -81,4 +81,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\Projects\Agent会话�
 
 ## 八、开发环境迁移仓库
 
-跨设备迁移或初始化常用开发环境与 Agent 配置（常用 Agent：agy、codex、dsh、vscode；其他工具状态为“等待探索”）时，使用公开仓库 `https://github.com/wenyonghan/agent-dev-bootstrap`。在新环境中提供该链接后，按仓库内 `BOOTSTRAP.md` 的流程执行：先只读探测环境，再弹出提问框让用户确认要恢复的模块与冲突处理方式，确认后落盘并完成端到端自检。
+跨设备迁移或初始化常用开发环境与 Agent 配置（常用 Agent：agy、codex、dsh、vscode；其他工具状态为“等待探索”）时，使用公开仓库 `https://github.com/wenyonghan/agent-dev-bootstrap`。在新环境中提供该链接后，按仓库内 `BOOTSTRAP.md` 执行：默认只为当前接入的 Agent 自身配置（未明说前不得改动其他 Agent），全部模块均作为可选项通过提问框提醒确认，不强制部署。

@@ -1,5 +1,5 @@
 {
-  "description": "脱敏 MCP 配置模板，仅作结构参考。填入真实地址、命令路径或令牌后再写入本地 mcp_config.json，严禁将真实凭据提交回本仓库。",
+  "description": "可选参考：脱敏 MCP 配置模板（仅提醒不自动写入 mcp_config.json）。填入真实地址、命令路径或令牌后再写入本地 mcp_config.json，严禁将真实凭据提交回本仓库。",
   "mcpServers": {
     "magpie": {
       "serverUrl": "<MAGPIE_SERVER_URL>",

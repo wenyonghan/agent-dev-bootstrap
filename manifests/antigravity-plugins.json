@@ -1,5 +1,5 @@
 {
-  "description": "Antigravity 插件与全局技能公开来源清单（不含本地配置与凭据）",
+  "description": "可选参考：Antigravity 插件与全局技能公开来源清单（不含本地配置与凭据，仅提醒不自动安装）",
   "plugins": [
     {
       "name": "agy-fast",

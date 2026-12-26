@@ -8,6 +8,7 @@ INCLUDE_OPTIONAL=0
 DRY_RUN=0
 CONFLICT_MODE="skip"
 LEDGER_DIR="${HOME}/Projects/Agent会话台账"
+AGENT_IDS=()
 TARGETS=()
 
 while [[ $# -gt 0 ]]; do
@@ -19,6 +20,7 @@ while [[ $# -gt 0 ]]; do
     --dry-run) DRY_RUN=1; shift ;;
     --conflict) CONFLICT_MODE="$2"; shift 2 ;;
     --ledger-dir) LEDGER_DIR="$2"; shift 2 ;;
+    --agent) AGENT_IDS+=("$2"); shift 2 ;;
     --target) TARGETS+=("$2"); shift 2 ;;
     *)
       echo "未知参数：$1" >&2
@@ -27,22 +29,16 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "${#TARGETS[@]}" -eq 0 ]]; then
-  TARGETS=(
-    "${HOME}/.gemini/AGENTS.md"
-    "${HOME}/.codex/AGENTS.md"
-    "${HOME}/.dsh/AGENTS.md"
-  )
-fi
-
 if [[ "$CONFLICT_MODE" != "skip" && "$CONFLICT_MODE" != "backup-overwrite" && "$CONFLICT_MODE" != "append" ]]; then
   echo "不支持的 --conflict 模式：$CONFLICT_MODE（可选：skip / backup-overwrite / append）" >&2
   exit 1
 fi
 
 if [[ "$DEPLOY_RULES" -eq 0 && "$DEPLOY_LEDGER" -eq 0 && "$INSTALL_TOOLS" -eq 0 ]]; then
-  echo "未指定任何执行动作。可选参数：--rules、--ledger、--tools、--include-optional、--dry-run。"
-  echo "示例：bash ./scripts/bootstrap.sh --rules --ledger --tools --dry-run"
+  echo "未指定任何可选模块，未修改本机文件。"
+  echo "可选模块：--rules（需配合 --agent 或 --target）、--ledger、--tools（可加 --include-optional 安装扩展 4 项）、--dry-run。"
+  echo "另提供可选参考清单（仅提醒不自动应用）：manifests/antigravity-plugins.json、manifests/mcp.template.json。"
+  echo "示例：bash ./scripts/bootstrap.sh --agent agy --rules --dry-run"
   exit 0
 fi
 
@@ -51,6 +47,15 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 RULES_SRC="${REPO_ROOT}/AGENTS.md"
 LEDGER_SRC="${REPO_ROOT}/scripts/log-turn.sh"
 TOOLS_JSON="${REPO_ROOT}/manifests/tools.json"
+
+add_unique_target() {
+  local candidate="$1"
+  local existing
+  for existing in "${RESOLVED_TARGETS[@]:-}"; do
+    [[ "$existing" == "$candidate" ]] && return 0
+  done
+  RESOLVED_TARGETS+=("$candidate")
+}
 
 find_python() {
   local c
@@ -98,6 +103,27 @@ PY
 }
 
 if [[ "$DEPLOY_RULES" -eq 1 ]]; then
+  RESOLVED_TARGETS=()
+  for id in "${AGENT_IDS[@]:-}"; do
+    [[ -z "$id" ]] && continue
+    case "$id" in
+      agy|vscode) add_unique_target "${HOME}/.gemini/AGENTS.md" ;;
+      codex) add_unique_target "${HOME}/.codex/AGENTS.md" ;;
+      dsh) add_unique_target "${HOME}/.dsh/AGENTS.md" ;;
+      *)
+        echo "不支持的 --agent 值：${id}（可选：agy / codex / dsh / vscode）" >&2
+        exit 1
+        ;;
+    esac
+  done
+  for p in "${TARGETS[@]:-}"; do
+    [[ -n "$p" ]] && add_unique_target "$p"
+  done
+  if [[ "${#RESOLVED_TARGETS[@]}" -eq 0 ]]; then
+    echo "拒绝写入：未指定目标 Agent。默认只为当前 Agent 自身配置，请显式传入 --agent（agy/codex/dsh/vscode）或 --target。" >&2
+    exit 1
+  fi
+
   if [[ -n "$PY_BIN" ]]; then
     RULE_CONTENT="$(render_unix_rules "$LEDGER_DIR")"
   else
@@ -110,7 +136,7 @@ if [[ "$DEPLOY_RULES" -eq 1 ]]; then
     exit 1
   fi
 
-  for target in "${TARGETS[@]}"; do
+  for target in "${RESOLVED_TARGETS[@]}"; do
     exists=0
     [[ -f "$target" ]] && exists=1
     if [[ "$exists" -eq 1 && "$CONFLICT_MODE" == "skip" ]]; then
@@ -172,7 +198,7 @@ has_apt = shutil.which("apt-get") is not None
 for tool in manifest["tools"]:
     name = tool["name"]
     if tool.get("optional") and not include_opt:
-        print(f"[跳过] 可选工具（需传 --include-optional）：{name}")
+        print(f"[跳过] 扩展组工具（需传 --include-optional）：{name}")
         continue
     if shutil.which(tool["check"]):
         print(f"[已装] {name}")

@@ -1,8 +1,9 @@
 {
-  "description": "常用开发工具声明式清单（跨平台，仅在用户确认后按需安装缺失项）",
+  "description": "常用开发工具可选清单（整组均为可选，内部划分为 base 基础 6 项与 extended 扩展 4 项，仅在用户勾选确认后按需安装）",
   "tools": [
     {
       "name": "git",
+      "tier": "base",
       "check": "git",
       "winget": "Git.Git",
       "brew": "git",
@@ -11,6 +12,7 @@
     },
     {
       "name": "gh",
+      "tier": "base",
       "check": "gh",
       "winget": "GitHub.cli",
       "brew": "gh",
@@ -19,6 +21,7 @@
     },
     {
       "name": "node",
+      "tier": "base",
       "check": "node",
       "winget": "OpenJS.NodeJS.LTS",
       "brew": "node",
@@ -27,6 +30,7 @@
     },
     {
       "name": "pnpm",
+      "tier": "base",
       "check": "pnpm",
       "winget": "pnpm.pnpm",
       "brew": "pnpm",
@@ -35,6 +39,7 @@
     },
     {
       "name": "python",
+      "tier": "base",
       "check": "python",
       "winget": "Python.Python.3.12",
       "brew": "python",
@@ -43,6 +48,7 @@
     },
     {
       "name": "uv",
+      "tier": "base",
       "check": "uv",
       "winget": "astral-sh.uv",
       "brew": "uv",
@@ -50,35 +56,39 @@
     },
     {
       "name": "docker",
+      "tier": "extended",
+      "optional": true,
       "check": "docker",
       "winget": "Docker.DockerDesktop",
       "brew_cask": "docker",
-      "purpose": "容器运行时（可选）",
-      "optional": true
+      "purpose": "容器运行时"
     },
     {
       "name": "ffmpeg",
+      "tier": "extended",
+      "optional": true,
       "check": "ffmpeg",
       "winget": "Gyan.FFmpeg",
       "brew": "ffmpeg",
       "apt": "ffmpeg",
-      "purpose": "音视频处理（可选）",
-      "optional": true
+      "purpose": "音视频处理"
     },
     {
       "name": "code",
+      "tier": "extended",
+      "optional": true,
       "check": "code",
       "winget": "Microsoft.VisualStudioCode",
       "brew_cask": "visual-studio-code",
-      "purpose": "VS Code 编辑器（可选）",
-      "optional": true
+      "purpose": "VS Code 编辑器"
     },
     {
       "name": "agy",
+      "tier": "extended",
+      "optional": true,
       "check": "agy",
       "manual": "随 Antigravity App 或 CLI 官方安装器获取",
-      "purpose": "Antigravity CLI（可选）",
-      "optional": true
+      "purpose": "Antigravity CLI"
     }
   ]
 }
