@@ -1,9 +1,31 @@
 {
-  "description": "常用开发工具可选清单（整组均为可选，内部划分为 base 基础 6 项与 extended 扩展 4 项，仅在用户勾选确认后按需安装）",
+  "description": "常用开发工具可选清单（全部为可选，按 base / cli / shell / extended 四组划分，支持按组或按单项勾选安装）",
+  "groups": [
+    {
+      "id": "base",
+      "label": "基础 6 项",
+      "purpose": "日常开发与版本控制核心工具"
+    },
+    {
+      "id": "cli",
+      "label": "CLI 效率 5 项",
+      "purpose": "高频检索、结构化处理与压缩工具"
+    },
+    {
+      "id": "shell",
+      "label": "终端与 Shell 4 项",
+      "purpose": "现代 Shell、终端宿主、提示符与等宽字体"
+    },
+    {
+      "id": "extended",
+      "label": "扩展 4 项",
+      "purpose": "容器、音视频、编辑器与 CLI 扩展"
+    }
+  ],
   "tools": [
     {
       "name": "git",
-      "tier": "base",
+      "group": "base",
       "check": "git",
       "winget": "Git.Git",
       "brew": "git",
@@ -12,7 +34,7 @@
     },
     {
       "name": "gh",
-      "tier": "base",
+      "group": "base",
       "check": "gh",
       "winget": "GitHub.cli",
       "brew": "gh",
@@ -21,7 +43,7 @@
     },
     {
       "name": "node",
-      "tier": "base",
+      "group": "base",
       "check": "node",
       "winget": "OpenJS.NodeJS.LTS",
       "brew": "node",
@@ -30,7 +52,7 @@
     },
     {
       "name": "pnpm",
-      "tier": "base",
+      "group": "base",
       "check": "pnpm",
       "winget": "pnpm.pnpm",
       "brew": "pnpm",
@@ -39,8 +61,9 @@
     },
     {
       "name": "python",
-      "tier": "base",
+      "group": "base",
       "check": "python",
+      "checkAlt": "python3",
       "winget": "Python.Python.3.12",
       "brew": "python",
       "apt": "python3",
@@ -48,15 +71,97 @@
     },
     {
       "name": "uv",
-      "tier": "base",
+      "group": "base",
       "check": "uv",
       "winget": "astral-sh.uv",
       "brew": "uv",
       "purpose": "Python 快速包与环境管理器"
     },
     {
+      "name": "ripgrep",
+      "group": "cli",
+      "check": "rg",
+      "winget": "BurntSushi.ripgrep.MSVC",
+      "brew": "ripgrep",
+      "apt": "ripgrep",
+      "purpose": "高速文本检索"
+    },
+    {
+      "name": "fd",
+      "group": "cli",
+      "check": "fd",
+      "checkAlt": "fdfind",
+      "winget": "sharkdp.fd",
+      "brew": "fd",
+      "apt": "fd-find",
+      "purpose": "高速文件查找"
+    },
+    {
+      "name": "jq",
+      "group": "cli",
+      "check": "jq",
+      "winget": "jqlang.jq",
+      "brew": "jq",
+      "apt": "jq",
+      "purpose": "命令行 JSON 处理"
+    },
+    {
+      "name": "fzf",
+      "group": "cli",
+      "check": "fzf",
+      "winget": "junegunn.fzf",
+      "brew": "fzf",
+      "apt": "fzf",
+      "purpose": "命令行模糊查找"
+    },
+    {
+      "name": "7zip",
+      "group": "cli",
+      "check": "7z",
+      "winget": "7zip.7zip",
+      "brew": "sevenzip",
+      "apt": "p7zip-full",
+      "purpose": "归档与解压缩"
+    },
+    {
+      "name": "pwsh",
+      "group": "shell",
+      "check": "pwsh",
+      "warnStoreAlias": true,
+      "winget": "Microsoft.PowerShell",
+      "brew_cask": "powershell",
+      "manual_linux": "参考 Microsoft Learn 官方仓库安装 PowerShell 7",
+      "purpose": "独立版 PowerShell 7"
+    },
+    {
+      "name": "windows-terminal",
+      "group": "shell",
+      "platform": "windows",
+      "check": "wt",
+      "winget": "Microsoft.WindowsTerminal",
+      "purpose": "Windows Terminal 终端宿主"
+    },
+    {
+      "name": "starship",
+      "group": "shell",
+      "check": "starship",
+      "winget": "Starship.Starship",
+      "brew": "starship",
+      "manual_linux": "通过包管理器或 https://starship.rs/install.sh 安装",
+      "purpose": "跨 Shell 轻量提示符"
+    },
+    {
+      "name": "jetbrains-mono-nerd-font",
+      "group": "shell",
+      "fontMatch": "JetBrainsMono",
+      "winget": "DEVCOM.JetBrainsMonoNerdFont",
+      "brew_cask": "font-jetbrains-mono-nerd-font",
+      "manual_linux": "下载 JetBrainsMono Nerd Font 放入 ~/.local/share/fonts 后执行 fc-cache -fv",
+      "purpose": "终端与编辑器等宽图标字体"
+    },
+    {
       "name": "docker",
-      "tier": "extended",
+      "group": "extended",
       "optional": true,
       "check": "docker",
       "winget": "Docker.DockerDesktop",
@@ -65,7 +170,7 @@
     },
     {
       "name": "ffmpeg",
-      "tier": "extended",
+      "group": "extended",
       "optional": true,
       "check": "ffmpeg",
       "winget": "Gyan.FFmpeg",
@@ -75,7 +180,7 @@
     },
     {
       "name": "code",
-      "tier": "extended",
+      "group": "extended",
       "optional": true,
       "check": "code",
       "winget": "Microsoft.VisualStudioCode",
@@ -84,7 +189,7 @@
     },
     {
       "name": "agy",
-      "tier": "extended",
+      "group": "extended",
       "optional": true,
       "check": "agy",
       "manual": "随 Antigravity App 或 CLI 官方安装器获取",

@@ -47,10 +47,10 @@ $blockedRules = @(
     @{ Name = '电子邮箱'; Pattern = '(?i)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' },
     @{ Name = '手机号'; Pattern = '(?<!\d)1[3-9]\d{9}(?!\d)' },
     @{ Name = '登录账号/凭据标签'; Pattern = '(?i)(登录账号|登陆账号|用户名|账户名|登录邮箱|密码|口令|密钥|私钥|password|passwd|pwd|api[_-]?key|access[_-]?key|secret[_-]?key|client[_-]?secret|access[_-]?token|refresh[_-]?token|id[_-]?token|auth[_-]?token|token)\s*[:=：]\s*\S+' },
-    @{ Name = 'Bearer 令牌'; Pattern = '(?i)\bbearer\s+[A-Za-z0-9._\-+/=]{8,}' },
+    @{ Name = 'Bearer 令牌'; Pattern = '(?i)(?<![A-Za-z0-9_])bearer\s+[A-Za-z0-9._\-+/=]{8,}' },
     @{ Name = '私钥块'; Pattern = '-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----' },
-    @{ Name = 'API 密钥格式'; Pattern = '\b(sk-[A-Za-z0-9_\-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{20,}|AKIA[0-9A-Z]{16})\b' },
-    @{ Name = 'JWT 令牌'; Pattern = '\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{5,}\b' }
+    @{ Name = 'API 密钥格式'; Pattern = '(?<![A-Za-z0-9_])(sk-[A-Za-z0-9_\-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{20,}|AKIA[0-9A-Z]{16})(?![A-Za-z0-9_])' },
+    @{ Name = 'JWT 令牌'; Pattern = '(?<![A-Za-z0-9_])eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{5,}(?![A-Za-z0-9_])' }
 )
 
 foreach ($rule in $blockedRules) {
